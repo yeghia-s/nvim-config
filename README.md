@@ -29,8 +29,15 @@ Mason will automatically install clangd and pyright.
 
 ## Dependencies
 
+### Linux
+
 - `ripgrep` for Telescope live grep: `sudo pacman -S ripgrep`
 - `tree-sitter`: `sudo pacman -S tree-sitter`
 - `xclip`: `sudo pacman -S xclip`
 - `nodejs/npm`: `sudo pacman -S nodejs npm`
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
+
+### FreeBSD
+ - Install `llvm` via pkg for `clangd`
+ - Remove `clangd` from Mason's `ensure_installed`
+ - `ripgrep, nodejs, npm, tree-sitter, xclip` via pkg

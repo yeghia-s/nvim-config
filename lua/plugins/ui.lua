@@ -1,3 +1,6 @@
+-- =============================================================================
+-- UI Plugins
+-- =============================================================================
 return {
   -- Colorscheme
   {
@@ -9,14 +12,22 @@ return {
     end,
   },
 
+  -- Indent guides
+  {
+    "lukas-reineke/indent-blankline.nvim",
+    config = function()
+      require('ibl').setup()
+    end,
+  },
+
   -- Statusline
   {
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      require("lualine").setup({
+      require('lualine').setup {
         options = {
-          theme = "catppuccin",
+          theme = "auto",
           component_separators = "|",
           section_separators = "",
         },
@@ -28,7 +39,7 @@ return {
           lualine_y = { "progress" },
           lualine_z = { "location" },
         },
-      })
+      }
     end,
   },
 
@@ -37,17 +48,27 @@ return {
     "nvim-tree/nvim-tree.lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      require("nvim-tree").setup()
-      vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")
+      require('nvim-tree').setup()
+      vim.keymap.set('n', '<leader>e', ':NvimTreeToggle<CR>')
     end,
   },
 
-  -- Indent guides
+  -- Icons
   {
-    "lukas-reineke/indent-blankline.nvim",
-    main = "ibl",
+    "nvim-tree/nvim-web-devicons",
     config = function()
-      require("ibl").setup()
+      require('nvim-web-devicons').setup()
+    end,
+  },
+
+  -- Render markdown in buffer
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    config = function()
+      require('render-markdown').setup({
+        file_types = { 'markdown' },
+      })
     end,
   },
 }

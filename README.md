@@ -6,15 +6,15 @@ Personal Neovim configuration using lazy.nvim.
 
 ```
 ~/.config/nvim/
-├── init.lua              # Entry point
+├── init.lua                  # Entry point
 └── lua/
-    ├── options.lua       # Vim options and settings
+    ├── options.lua           # Vim options and settings
     └── plugins/
-        ├── init.lua      # Lazy.nvim bootstrap
-        ├── ui.lua        # Colorscheme, statusline, file tree
-        ├── editor.lua    # Git, autopairs, telescope, completion
-        ├── lsp.lua       # Mason + LSP config (clangd, pyright)
-        └── treesitter.lua
+        ├── init.lua          # Lazy.nvim bootstrap + module imports
+        ├── ui.lua            # Catppuccin, lualine, nvim-tree, ibl, render-markdown
+        ├── editor.lua        # Gitsigns, autopairs, cmp, telescope, telekasten, todo-comments
+        ├── lsp.lua           # Mason + LSP config (clangd, pyright)
+        └── treesitter.lua    # Treesitter highlight + indent
 ```
 
 ## Install
@@ -25,19 +25,38 @@ nvim
 ```
 
 Lazy.nvim will bootstrap itself and install all plugins on first launch.
-Mason will automatically install clangd and pyright.
+Mason will automatically install clangd and pyright — no manual LSP setup needed.
+
+## Notes (Telekasten)
+
+Telekasten expects the following directory structure under `~/notes`:
+
+```
+~/notes/
+├── daily/
+├── weekly/
+├── templates/
+│   └── daily.md
+└── inbox.md
+```
 
 ## Dependencies
 
-### Linux
+### Arch
+```bash
+sudo pacman -S ripgrep fd tree-sitter xclip nodejs npm
+```
 
-- `ripgrep` for Telescope live grep: `sudo pacman -S ripgrep`
-- `tree-sitter`: `sudo pacman -S tree-sitter`
-- `xclip`: `sudo pacman -S xclip`
-- `nodejs/npm`: `sudo pacman -S nodejs npm`
-- A [Nerd Font](https://www.nerdfonts.com/) for icons
+### Fedora
+```bash
+sudo dnf install ripgrep fd-find nodejs
+npm install -g neovim
+```
 
-### FreeBSD
- - Install `llvm` via pkg for `clangd`
- - Remove `clangd` from Mason's `ensure_installed`
- - `ripgrep, nodejs, npm, tree-sitter, xclip` via pkg
+### Ubuntu/Debian
+```bash
+sudo apt install ripgrep fd-find nodejs npm xclip
+npm install -g neovim
+```
+
+A [Nerd Font](https://www.nerdfonts.com/) is required for icons (nvim-web-devicons).

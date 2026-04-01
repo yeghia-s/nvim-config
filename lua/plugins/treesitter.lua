@@ -5,8 +5,10 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
+    event = "VeryLazy",
     config = function()
-      require('nvim-treesitter').setup {
+      vim.opt.rtp:prepend(vim.fn.stdpath("data") .. "/site")
+      require("nvim-treesitter").setup {
         highlight = { enable = true },
         indent    = { enable = true },
       }

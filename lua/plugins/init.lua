@@ -19,6 +19,7 @@ require("lazy").setup({
   { import = "plugins.editor" },
   { import = "plugins.lsp" },
   { import = "plugins.treesitter" },
+  { import = "plugins.dap" }
 }, {
   rocks = { enabled = false },
 })

@@ -64,7 +64,7 @@ return {
   -- Zettelkasten notes
   {
     "renerocksai/telekasten.nvim",
-    dependencies = { "nvim-telescope/telescope.nvim" },
+    dependencies = { "nvim-telescope/telescope.nvim", "mattn/calendar-vim" },
     config = function()
       require('telekasten').setup {
         home      = vim.fn.expand("~/notes"),
@@ -78,6 +78,7 @@ return {
       vim.keymap.set("n", "<leader>zg", "<cmd>Telekasten search_notes<cr>",  { desc = "Search notes" })
       vim.keymap.set("n", "<leader>zn", "<cmd>Telekasten new_note<cr>",      { desc = "New note" })
       vim.keymap.set("n", "<leader>zd", "<cmd>Telekasten goto_today<cr>",    { desc = "Daily note" })
+      vim.keymap.set("n", "<leader>zc", "<cmd>Telekasten show_calendar<cr>", { desc = "Calendar" })
       vim.keymap.set("n", "<leader>zz", "<cmd>Telekasten follow_link<cr>",   { desc = "Follow link" })
       vim.keymap.set("n", "<leader>zb", "<cmd>Telekasten show_backlinks<cr>", { desc = "Backlinks" })
       vim.keymap.set("n", "<leader>zt", "<cmd>Telekasten show_tags<cr>",     { desc = "Tags" })
